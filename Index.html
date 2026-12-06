@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090910">
+<title>STRIVEX — Train With Purpose</title>
+<style>
+:root{--bg:#090910;--panel:#12121d;--panel2:#191927;--line:#29283b;--text:#f4f2ff;--muted:#9a97ad;--purple:#9b6cff;--pink:#d36cff;--green:#69e0ad;--radius:18px}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% -10%,#282044 0,transparent 34%),var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,select{font:inherit}button{cursor:pointer;border:0;color:inherit}.app{max-width:1180px;margin:auto;padding:22px 18px 100px}.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px;font-weight:900;letter-spacing:2px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(145deg,#34205e,#171323);border:1px solid #7252a7;display:grid;place-items:center;box-shadow:0 0 25px #8e55ff30}.logo svg{width:30px}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:3px;font-weight:600}.level-pill{border:1px solid var(--line);background:#151421;padding:9px 13px;border-radius:999px;color:#d9c9ff;font-size:12px;font-weight:800}
+.hero{display:grid;grid-template-columns:1.45fr .75fr;gap:16px}.panel{background:linear-gradient(145deg,#171624,#11111a);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 12px 35px #0002}.eyebrow{color:var(--purple);font-size:11px;font-weight:900;letter-spacing:2px;text-transform:uppercase}.hero h1{font-size:clamp(27px,5vw,43px);line-height:1.08;margin:12px 0}.hero p,.muted{color:var(--muted)}.hero p{max-width:520px;line-height:1.6;font-size:14px}.primary{background:linear-gradient(100deg,#8e5cff,#b15cff);padding:12px 17px;border-radius:12px;font-weight:850;color:white;box-shadow:0 7px 22px #9b6cff30}.secondary{background:#242237;border:1px solid #38334f;padding:11px 14px;border-radius:11px;font-weight:750}.wolf{display:flex;align-items:center;justify-content:center;min-height:185px}.wolf svg{width:min(190px,75%);filter:drop-shadow(0 0 22px #9c63ff55)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:15px}.stat b{font-size:24px;display:block;margin:6px 0}.stat span{font-size:11px;color:var(--muted)}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:26px 0 13px}.section-head h2{font-size:18px;margin:0}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:15px}.quote{font-size:20px;font-weight:800;line-height:1.35;margin:10px 0}.progress{height:8px;background:#29273a;border-radius:99px;overflow:hidden;margin:12px 0}.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--pink));border-radius:99px;width:0}
+.tabs{position:fixed;bottom:0;left:0;right:0;background:#0d0c16ed;backdrop-filter:blur(18px);border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding:9px 8px calc(9px + env(safe-area-inset-bottom));gap:7px}.tab{background:transparent;color:var(--muted);padding:9px 15px;border-radius:12px;font-size:12px;font-weight:800}.tab.active{background:#29213d;color:#d9c6ff}.view{display:none}.view.active{display:block}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.workout-card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:17px}.workout-card h3{margin:8px 0}.workout-card p{font-size:12px;color:var(--muted);line-height:1.5}.tag{display:inline-block;background:#29213d;color:#cdb7ff;padding:5px 8px;border-radius:8px;font-size:10px;font-weight:800}
+.field{display:flex;flex-direction:column;gap:7px;margin:13px 0}.field label{font-size:12px;color:var(--muted);font-weight:700}.field input,.field select{background:#0d0d16;border:1px solid var(--line);color:var(--text);padding:12px;border-radius:11px;outline:none}.field input:focus,.field select:focus{border-color:var(--purple)}
+.exercise{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.exercise:last-child{border:0}.exercise strong{display:block;font-size:14px}.exercise small{color:var(--muted)}
+.check{accent-color:var(--purple);width:19px;height:19px}.notice{font-size:11px;color:var(--muted);line-height:1.5}.toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#28213d;border:1px solid #59427f;padding:11px 16px;border-radius:12px;z-index:10;display:none;font-size:13px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.wolf{min-height:130px}.wolf svg{width:125px}.stats{grid-template-columns:repeat(2,1fr)}.grid2{grid-template-columns:1fr}.cards{grid-template-columns:1fr 1fr}.app{padding:16px 13px 100px}}
+@media(max-width:430px){.cards{grid-template-columns:1fr}.tab{padding:9px 11px}.level-pill{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<div class="app">
+<header class="top">
+  <div class="brand"><div class="logo"><svg viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M14 22 37 34 50 26 63 34 86 22 80 63 65 83 50 72 35 83 20 63Z" stroke="#c5a6ff" stroke-width="5" stroke-linejoin="round"/><path d="m34 53 9 4m23-4-9 4M43 69l7 3 7-3" stroke="#c5a6ff" stroke-width="5" stroke-linecap="round"/></svg></div><div>STRIVEX<small>TRAIN WITH PURPOSE</small></div></div>
+  <div class="level-pill" id="rankPill">RANK F · LEVEL 1</div>
+</header>
+
+<main>
+<section class="view active" id="dashboard">
+  <div class="hero">
+    <div class="panel"><div class="eyebrow">YOUR JOURNEY STARTS HERE</div><h1>Build consistency.<br><span style="color:#b996ff">Become stronger.</span></h1><p>Small steps. Real progress. Choose a workout, complete it at your own pace, and earn XP for showing up.</p><button class="primary" onclick="showView('workouts')">START A WORKOUT →</button></div>
+    <div class="panel wolf"><svg viewBox="0 0 220 220" fill="none" aria-label="STRIVEX wolf mascot"><path d="M35 40 84 65 110 48 136 65 185 40 174 126 148 174 110 153 72 174 46 126Z" fill="#211936" stroke="#a978ff" stroke-width="5" stroke-linejoin="round"/><path d="m58 65 27 17 25-13 25 13 27-17-9 58-22 31-21-13-21 13-22-31Z" fill="#382650" stroke="#c5a4ff" stroke-width="3"/><path d="m77 108 18 7m48-7-18 7" stroke="#f0e5ff" stroke-width="7" stroke-linecap="round"/><path d="m101 132 9 6 9-6" stroke="#f0e5ff" stroke-width="5" stroke-linecap="round"/><path d="m110 139-7 10h14Z" fill="#d28cff"/></svg></div>
+  </div>
+  <div class="stats">
+    <div class="stat"><span>TOTAL XP</span><b id="xpStat">0</b><span>Keep earning</span></div>
+    <div class="stat"><span>LEVEL</span><b id="levelStat">1</b><span id="rankStat">Rank F</span></div>
+    <div class="stat"><span>STREAK</span><b id="streakStat">0 🔥</b><span>Active days</span></div>
+    <div class="stat"><span>WORKOUTS</span><b id="workoutStat">0</b><span>Completed</span></div>
+  </div>
+  <div class="grid2">
+    <div class="panel"><div class="section-head" style="margin:0"><h2>Level progress</h2><span class="muted" id="xpProgressText">0 / 100 XP</span></div><div class="progress"><i id="xpBar"></i></div><div class="notice">Earn XP by completing workouts. Every 100 XP advances your level.</div></div>
+    <div class="panel"><div class="eyebrow">DAILY MINDSET</div><div class="quote" id="quoteText">“Consistency beats intensity.”</div><div class="notice">A little progress still counts. Take rest when you need it.</div></div>
+  </div>
+</section>
+
+<section class="view" id="workouts">
+  <div class="section-head"><h2>Choose your workout</h2><span class="tag">BODYWEIGHT ONLY</span></div>
+  <div class="panel" style="margin-bottom:15px">
+    <div class="field"><label for="goal">Your focus</label><select id="goal"><option value="general">General fitness</option><option value="strength">Build strength</option><option value="mobility">Mobility & flexibility</option><option value="energy">Everyday energy</option></select></div>
+    <div class="field"><label for="duration">Available time</label><select id="duration"><option value="10">10 minutes</option><option value="15" selected>15 minutes</option><option value="20">20 minutes</option><option value="30">30 minutes</option></select></div>
+    <button class="primary" onclick="makePlan()">BUILD MY WORKOUT</button>
+  </div>
+  <div id="planArea" class="panel"><div class="muted">Choose your focus and time, then build a workout plan.</div></div>
+  <p class="notice">Move with control, use comfortable ranges of motion, and stop if something hurts. Warm up first and take rest days. Adjust or skip any movement that doesn't suit you.</p>
+</section>
+
+<section class="view" id="library">
+  <div class="section-head"><h2>Exercise library</h2><span class="tag">NO EQUIPMENT</span></div>
+  <div class="panel" id="exerciseList"></div>
+</section>
+
+<section class="view" id="progress">
+  <div class="section-head"><h2>Your progress</h2></div>
+  <div class="grid2">
+    <div class="panel"><div class="eyebrow">ACTIVITY SUMMARY</div><div class="stat" style="margin-top:12px"><span>COMPLETED WORKOUTS</span><b id="progressWorkouts">0</b></div><div class="stat" style="margin-top:10px"><span>TOTAL XP EARNED</span><b id="progressXP">0</b></div><div class="stat" style="margin-top:10px"><span>BEST STREAK</span><b id="bestStreak">0 days</b></div></div>
+    <div class="panel"><div class="eyebrow">YOUR GOAL</div><div class="field"><label for="profileGoal">Fitness focus</label><select id="profileGoal"><option>General fitness</option><option>Build strength</option><option>Mobility & flexibility</option><option>Everyday energy</option></select></div><button class="secondary" onclick="saveGoal()">SAVE GOAL</button><p class="notice">Progress is about consistency, skills, energy and how you feel—not comparing your body with anyone else's.</p></div>
+  </div>
+  <div class="section-head"><h2>Recent activity</h2></div><div class="panel" id="history"><div class="muted">Your completed workouts will appear here.</div></div>
+</section>
+
+<section class="view" id="profile">
+  <div class="section-head"><h2>Player profile</h2></div>
+  <div class="panel" style="text-align:center"><div class="wolf" style="min-height:140px"><svg viewBox="0 0 220 220" fill="none"><path d="M35 40 84 65 110 48 136 65 185 40 174 126 148 174 110 153 72 174 46 126Z" fill="#211936" stroke="#a978ff" stroke-width="5"/><path d="m58 65 27 17 25-13 25 13 27-17-9 58-22 31-21-13-21 13-22-31Z" fill="#382650" stroke="#c5a4ff" stroke-width="3"/><path d="m77 108 18 7m48-7-18 7m-24 24 9 6 9-6" stroke="#f0e5ff" stroke-width="7" stroke-linecap="round"/></svg></div><h2 style="margin:5px">STRIVEX PLAYER</h2><div class="eyebrow" id="profileRank">RANK F</div><p class="muted" id="profileSummary">Level 1 · 0 XP</p></div>
+  <div class="panel" style="margin-top:14px"><h3>Rank ladder</h3><div class="exercise"><strong>F — Rookie</strong><small>Level 1–4</small></div><div class="exercise"><strong>E — Beginner</strong><small>Level 5–9</small></div><div class="exercise"><strong>D — Trainee</strong><small>Level 10–19</small></div><div class="exercise"><strong>C — Skilled</strong><small>Level 20–34</small></div><div class="exercise"><strong>B — Elite</strong><small>Level 35–49</small></div><div class="exercise"><strong>A — Master</strong><small>Level 50–74</small></div><div class="exercise"><strong>S — Legend</strong><small>Level 75+</small></div></div>
+  <div class="panel" style="margin-top:14px"><h3>Data & privacy</h3><p class="notice">Your STRIVEX progress is saved in this browser on this device. There is no account or cloud sync in this MVP. Clearing browser data may erase your progress.</p><button class="secondary" onclick="resetData()">RESET ALL PROGRESS</button></div>
+</section>
+</main>
+</div>
+
+<nav class="tabs">
+<button class="tab active" data-view="dashboard" onclick="showView('dashboard')">⌂ Home</button>
+<button class="tab" data-view="workouts" onclick="showView('workouts')">⚡ Train</button>
+<button class="tab" data-view="library" onclick="showView('library')">▤ Exercises</button>
+<button class="tab" data-view="progress" onclick="showView('progress')">◷ Progress</button>
+<button class="tab" data-view="profile" onclick="showView('profile')">◉ Profile</button>
+</nav>
+<script>
+const KEY='strivex_mvp_v1';
+const quotes=[
+'Consistency beats intensity.','Start where you are. Use what you have.','Progress is built one session at a time.','Show up. Do your best. Recover well.','Small steps create strong habits.','Your only competition is yesterday.','Discipline is choosing what matters.','Keep learning. Keep moving.','Strong habits build strong foundations.','Rest is part of progress.'
+];
+const exercises=[
+{name:'Bodyweight squat',type:'Strength',desc:'A controlled lower-body movement.',dose:'2 sets · 8–12 reps',goals:['general','strength']},
+{name:'Wall push-up',type:'Strength',desc:'A beginner-friendly pushing movement.',dose:'2 sets · 8–12 reps',goals:['general','strength']},
+{name:'Glute bridge',type:'Strength',desc:'Build control through the hips.',dose:'2 sets · 10 reps',goals:['general','strength']},
+{name:'Bird dog',type:'Core & control',desc:'Move slowly while keeping balance.',dose:'2 sets · 6 each side',goals:['general','strength']},
+{name:'Standing calf raise',type:'Strength',desc:'Rise smoothly and lower with control.',dose:'2 sets · 12 reps',goals:['general','strength']},
+{name:'Cat-cow stretch',type:'Mobility',desc:'Gently move the spine through a comfortable range.',dose:'1–2 sets · 8 slow reps',goals:['mobility','general']},
+{name:'Standing side reach',type:'Mobility',desc:'Reach gently from side to side.',dose:'30 seconds',goals:['mobility','energy']},
+{name:'March in place',type:'Warm-up',desc:'Easy-paced movement to warm up.',dose:'1–2 minutes',goals:['energy','general']},
+{name:'Shoulder circles',type:'Mobility',desc:'Make small, controlled circles.',dose:'30 seconds each way',goals:['mobility','energy']}
+];
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||fresh()}catch(e){return fresh()}}
+function fresh(){return {xp:0,workouts:0,streak:0,best:0,lastDate:null,history:[],goal:'General fitness'}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));render()}
+function level(){return Math.floor(state.xp/100)+1}
+function rank(){let l=level();return l>=75?'S':l>=50?'A':l>=35?'B':l>=20?'C':l>=10?'D':l>=5?'E':'F'}
+function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.style.display='block';setTimeout(()=>t.style.display='none',2200)}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id===id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.view===id));window.scrollTo({top:0,behavior:'smooth'});if(id==='library')renderLibrary();if(id==='progress')renderHistory()}
+function render(){let l=level(),r=rank(),part=state.xp%100;document.getElementById('xpStat').textContent=state.xp;document.getElementById('levelStat').textContent=l;document.getElementById('rankStat').textContent='Rank '+r;document.getElementById('rankPill').textContent='RANK '+r+' · LEVEL '+l;document.getElementById('streakStat').textContent=state.streak+' 🔥';document.getElementById('workoutStat').textContent=state.workouts;document.getElementById('xpProgressText').textContent=part+' / 100 XP';document.getElementById('xpBar').style.width=part+'%';document.getElementById('progressWorkouts').textContent=state.workouts;document.getElementById('progressXP').textContent=state.xp;document.getElementById('bestStreak').textContent=state.best+' days';document.getElementById('profileRank').textContent='RANK '+r;document.getElementById('profileSummary').textContent='Level '+l+' · '+state.xp+' XP';document.getElementById('quoteText').textContent='“'+quotes[Math.floor(Date.now()/86400000)%quotes.length]+'”';let pg=document.getElementById('profileGoal');if(pg&&!pg.dataset.edited)pg.value=state.goal}
+function renderLibrary(){document.getElementById('exerciseList').innerHTML=exercises.map(e=>`<div class="exercise"><div><strong>${e.name}</strong><small>${e.type} · ${e.desc}</small></div><span class="tag">${e.dose}</span></div>`).join('')}
+function renderHistory(){let h=document.getElementById('history');h.innerHTML=state.history.length?state.history.slice(0,8).map(x=>`<div class="exercise"><div><strong>${x.name}</strong><small>${x.date}</small></div><span class="tag">+${x.xp} XP</span></div>`).join(''):'<div class="muted">Your completed workouts will appear here.</div>'}
+function makePlan(){let goal=document.getElementById('goal').value,mins=+document.getElementById('duration').value;let pool=exercises.filter(e=>e.goals.includes(goal));let count=Math.max(3,Math.min(pool.length,Math.round(mins/4)));let chosen=pool.slice(0,count);let planName=goal==='strength'?'Strength basics':goal==='mobility'?'Mobility flow':goal==='energy'?'Energy reset':'Full-body basics';document.getElementById('planArea').innerHTML=`<div class="eyebrow">YOUR ${mins}-MINUTE SESSION</div><h3>${planName}</h3><p class="notice">Start with an easy warm-up. Rest between movements as needed.</p>${chosen.map((e,i)=>`<div class="exercise"><div><strong>${i+1}. ${e.name}</strong><small>${e.desc}</small></div><span class="tag">${e.dose}</span></div>`).join('')}<div style="display:flex;gap:10px;align-items:center;margin-top:17px;flex-wrap:wrap"><button class="primary" onclick="completeWorkout('${planName.replace(/'/g,'')}')">COMPLETE SESSION</button><span class="notice">+50 XP when finished</span></div>`}
+function completeWorkout(name){let today=new Date().toLocaleDateString('en-CA');if(state.lastDate===today){toast('You have already earned today’s workout XP. Nice work!');return}let yesterday=new Date(Date.now()-86400000).toLocaleDateString('en-CA');state.streak=state.lastDate===yesterday?state.streak+1:1;state.best=Math.max(state.best,state.streak);state.lastDate=today;state.xp+=50;state.workouts++;state.history.unshift({name,date:new Date().toLocaleDateString(),xp:50});save();toast('Workout completed · +50 XP!');showView('dashboard')}
+function saveGoal(){state.goal=document.getElementById('profileGoal').value;document.getElementById('profileGoal').dataset.edited='';save();toast('Goal saved')}
+function resetData(){if(confirm('Reset all STRIVEX progress on this device? This cannot be undone.')){state=fresh();save();renderHistory();toast('Progress reset')}}
+render();renderLibrary();renderHistory();
+</script>
+</body>
+                                                                                                                                                                                                                           </html>
